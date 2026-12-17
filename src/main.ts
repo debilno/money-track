@@ -1,8 +1,11 @@
-import { NestFactory } from '@nestjs/core';
-import { AppModule } from './app.module.js';
+import { NestFactory } from "@nestjs/core";
+import { AppModule } from "./app.module.js";
 
-async function bootstrap() {
+async function start() {
+  const PORT = process.env.PORT || 5001;
   const app = await NestFactory.create(AppModule);
-  await app.listen(process.env.PORT ?? 3000);
+
+  await app.listen(PORT, () => console.log(`Сервак на ${PORT} порте`));
 }
-await bootstrap();
+
+start();
